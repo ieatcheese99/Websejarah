@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sejarah Gubernur Jenderal — Raffles & Van den Bosch</title>
+    <meta name="description" content="Menjelajahi masa kepemimpinan Thomas Stamford Raffles dan Johannes van den Bosch dalam sejarah kolonial Indonesia. Website edukatif interaktif dengan efek 3D dan animasi.">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#2C1810">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D4A574' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 21h18'/%3E%3Cpath d='M3 7v14'/%3E%3Cpath d='M21 7v14'/%3E%3Cpath d='M6 21v-9'/%3E%3Cpath d='M10 21v-9'/%3E%3Cpath d='M14 21v-9'/%3E%3Cpath d='M18 21v-9'/%3E%3Cpath d='M2 7l10-5 10 5'/%3E%3C/svg%3E">
+
+    <!-- Google Fonts: Cinzel, Lora, MedievalSharp -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="variables.css">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Preload critical images -->
+    <link rel="preload" href="Image/George_Francis_Joseph_-_Sir_Thomas_Stamford_Bingley_Raffles.jpg" as="image" type="image/jpeg">
+    <link rel="preload" href="Image/Johannes_van_den_Bosch.jpeg" as="image" type="image/jpeg">
+</head>
+<body>
+
+    <!-- ═══ PRELOADER ═══ -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-3d">
+            <div class="preloader-book">
+                <div class="face face-front"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--color-gold)" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></div>
+                <div class="face face-back"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--color-gold)" stroke-width="1.5"><path d="M3 21h18"/><path d="M3 7v14"/><path d="M21 7v14"/><path d="M6 21v-9"/><path d="M10 21v-9"/><path d="M14 21v-9"/><path d="M18 21v-9"/><path d="M2 7l10-5 10 5"/></svg></div>
+                <div class="face face-left"></div>
+                <div class="face face-right"></div>
+            </div>
+        </div>
+        <div class="preloader-logo">Sejarah 101</div>
+        <div class="preloader-bar-container">
+            <div class="preloader-bar" id="preloader-bar"></div>
+        </div>
+        <div class="preloader-text">Memuat sejarah...</div>
+    </div>
+
+    <!-- ═══ CUSTOM CURSOR ═══ -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+
+    <!-- ═══ SCROLL PROGRESS BAR ═══ -->
+    <div class="scroll-progress"></div>
+
+    <!-- ═══ PARTICLE CANVAS ═══ -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- ═══ NAVIGATION ═══ -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>Sejarah 101</h2>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#home" class="nav-link">Beranda</a></li>
+                <li><a href="#raffles" class="nav-link">Raffles</a></li>
+                <li><a href="#vandenbosch" class="nav-link">Van den Bosch</a></li>
+                <li><a href="#timeline" class="nav-link">Timeline</a></li>
+                <li><a href="#impact" class="nav-link">Dampak</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ═══ HERO SECTION ═══ -->
+    <section id="home" class="hero">
+        <!-- Background layers -->
+        <div class="hero-background">
+            <div class="floating-element" data-speed="0.5"></div>
+            <div class="floating-element" data-speed="0.3"></div>
+            <div class="floating-element" data-speed="0.7"></div>
+        </div>
+
+        <!-- Fog/mist overlay -->
+        <div class="fog-layer"></div>
+
+        <!-- Hero Content with 3D perspective -->
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="shimmer">Gubernur Jenderal</span>
+                <span class="subtitle">Era Kolonial Indonesia</span>
+            </h1>
+            <p class="hero-description">
+                Menjelajahi masa kepemimpinan Thomas Stamford Raffles dan Johannes van den Bosch
+                dalam sejarah kolonial Indonesia
+            </p>
+            <button class="cta-button" onclick="scrollToSection('raffles')">
+                Mulai Eksplorasi
+                <span class="arrow">→</span>
+            </button>
+        </div>
+
+        <!-- 3D Sketchfab Statue -->
+        <div class="hero-3d-container">
+            <div class="sketchfab-embed-wrapper">
+                <iframe title="Stamford Raffles Statue" frameborder="0" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="autoplay; fullscreen; xr-spatial-tracking" xr-spatial-tracking execution-while-out-of-viewport execution-while-not-rendered web-share src="https://sketchfab.com/models/f1de76cbacce4583a7268c7f1b39c6ef/embed?autostart=1&autospin=0.15&transparent=1&ui_infos=0&ui_controls=0&ui_stop=0&ui_watermark=0&ui_hint=0&scrollwheel=0"> </iframe>
+                <!-- Overlay to block native dragging (pitch/yaw) so users can't see the open top -->
+                <div class="sketchfab-overlay"></div>
+            </div>
+            <p class="sketchfab-credit">
+                 <a href="https://sketchfab.com/3d-models/stamford-raffles-statue-f1de76cbacce4583a7268c7f1b39c6ef" target="_blank" rel="nofollow">Stamford Raffles Statue</a> by 
+                 <a href="https://sketchfab.com/mr.mushi" target="_blank" rel="nofollow">Mr. Mushi</a> on Sketchfab
+            </p>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="scroll-indicator">
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- ═══ RAFFLES SECTION ═══ -->
+    <section id="raffles" class="governor-section">
+        <div class="container">
+            <div class="section-header scroll-animate">
+                <h2 class="section-title text-reveal">Thomas Stamford Raffles</h2>
+                <div class="section-subtitle">Gubernur Jenderal Hindia Belanda (1811–1816)</div>
+            </div>
+
+            <div class="governor-content">
+                <div class="governor-image scroll-animate">
+                    <img src="Image/George_Francis_Joseph_-_Sir_Thomas_Stamford_Bingley_Raffles.jpg"
+                         alt="Portrait of Sir Thomas Stamford Raffles, British colonial administrator and founder of Singapore"
+                         class="portrait"
+                         loading="eager"
+                         decoding="async"
+                         fetchpriority="high">
+                    <div class="image-overlay">
+                        <div class="overlay-text">Sir Thomas Stamford Raffles</div>
+                    </div>
+                </div>
+
+                <div class="governor-info stagger-children">
+                    <div class="info-card biodata-card">
+                        <h3>Biodata</h3>
+                        <div class="biodata-grid">
+                            <div class="biodata-item">
+                                <span class="label">Nama Lengkap</span>
+                                <span class="value">Sir Thomas Stamford Bingley Raffles</span>
+                            </div>
+                            <div class="biodata-item">
+                                <span class="label">Lahir</span>
+                                <span class="value">6 Juli 1781, Jamaica</span>
+                            </div>
+                            <div class="biodata-item">
+                                <span class="label">Meninggal</span>
+                                <span class="value">5 Juli 1826, London</span>
+                            </div>
+                            <div class="biodata-item">
+                                <span class="label">Kebangsaan</span>
+                                <span class="value">Inggris</span>
+                            </div>
+                            <div class="biodata-item">
+                                <span class="label">Jabatan</span>
+                                <span class="value">Letnan Gubernur Jawa</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-card leadership-card">
+                        <h3>Masa Kepemimpinan</h3>
+                        <div class="leadership-content">
+                            <div class="period">
+                                <strong>1811–1816:</strong> Masa pendudukan Inggris di Jawa
+                            </div>
+                            <p>Raffles memimpin Jawa setelah Inggris merebut wilayah tersebut dari Belanda selama Perang Napoleon. Masa kepemimpinannya berlangsung selama 5 tahun yang penuh dengan reformasi dan perubahan signifikan.</p>
+                            <div class="context">
+                                <strong>Konteks Sejarah:</strong> Periode ini terjadi saat Belanda berada di bawah kendali Prancis Napoleon, sehingga Inggris mengambil alih koloni Belanda untuk mencegah jatuh ke tangan Prancis.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-card policies-card">
+                        <h3>Kebijakan Kepemimpinan</h3>
+                        <div class="policies-grid">
+                            <div class="policy-item">
+                                <div class="policy-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg></div>
+                                <div class="policy-content">
+                                    <h4>Sistem Land Rent</h4>
+                                    <p>Mengganti sistem penyerahan wajib dengan sistem sewa tanah dalam bentuk uang, memberikan kebebasan lebih kepada petani.</p>
+                                </div>
+                            </div>
+                            <div class="policy-item">
+                                <div class="policy-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18"/><path d="M3 7h18"/><path d="M6 7l-3 7a3 3 0 0 0 6 0l-3-7"/><path d="M18 7l-3 7a3 3 0 0 0 6 0l-3-7"/></svg></div>
+                                <div class="policy-content">
+                                    <h4>Reformasi Hukum</h4>
+                                    <p>Menghapus perbudakan dan sistem kerja paksa, serta memperkenalkan sistem peradilan yang lebih adil.</p>
+                                </div>
+                            </div>
+                            <div class="policy-item">
+                                <div class="policy-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 22h18"/><path d="m12 2 7 7v13"/><path d="M5 9v13"/><path d="M9 22V12h6v10"/></svg></div>
+                                <div class="policy-content">
+                                    <h4>Penemuan Borobudur</h4>
+                                    <p>Memimpin ekspedisi yang menemukan dan membersihkan Candi Borobudur pada tahun 1814, menyelamatkan warisan budaya Indonesia.</p>
+                                </div>
+                            </div>
+                            <div class="policy-item">
+                                <div class="policy-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></div>
+                                <div class="policy-content">
+                                    <h4>Penelitian Ilmiah</h4>
+                                    <p>Mendorong penelitian flora, fauna, dan budaya Jawa, menghasilkan buku "History of Java" yang terkenal.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ VAN DEN BOSCH SECTION ═══ -->
+    <section id="vandenbosch" class="governor-section alt-section">
+        <div class="container">
+            <div class="section-header scroll-animate">
+                <h2 class="section-title text-reveal">Johannes van den Bosch</h2>
+                <div class="section-subtitle">Gubernur Jenderal Hindia Belanda (1830–1833)</div>
+            </div>
+
+            <div class="governor-content">
+                <div class="governor-info stagger-children">
+                    <div class="info-card biodata-card">
+                        <h3>Biodata</h3>
+                        <div class="biodata-grid">
+                            <div class="biodata-item">
+                                <span class="label">Nama Lengkap</span>
+                                <span class="value">Johannes van den Bosch</span>
+                            </div>
+                            <div class="biodata-item">
+                                <span class="label">Lahir</span>
+                                <span class="value">2 Februari 1780, Herwijnen</span>
+                            </div>
+                            <div class="biodata-item">
+                                <span class="label">Meninggal</span>
+                                <span class="value">28 Januari 1844, Den Haag</span>
+                            </div>
+                            <div class="biodata-item">
+                                <span class="label">Kebangsaan</span>
+                                <span class="value">Belanda</span>
+                            </div>
+                            <div class="biodata-item">
+                                <span class="label">Jabatan</span>
+                                <span class="value">Gubernur Jenderal Hindia Belanda</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-card leadership-card">
+                        <h3>Masa Kepemimpinan</h3>
+                        <div class="leadership-content">
+                            <div class="period">
+                                <strong>1830–1833:</strong> Era pemulihan ekonomi kolonial
+                            </div>
+                            <p>Van den Bosch ditugaskan untuk memulihkan kondisi ekonomi Hindia Belanda setelah kerugian besar akibat Perang Jawa (1825–1830) dan krisis keuangan Belanda.</p>
+                            <div class="context">
+                                <strong>Konteks Sejarah:</strong> Belanda mengalami krisis keuangan serius dan membutuhkan pendapatan dari koloni untuk memulihkan ekonomi negara induk.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-card policies-card">
+                        <h3>Kebijakan Kepemimpinan</h3>
+                        <div class="policies-grid">
+                            <div class="policy-item">
+                                <div class="policy-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 4 13V4a1 1 0 0 1 1-1h9a7 7 0 0 1 7 7v7a1 1 0 0 1-1 1h-9Z"/><path d="M11 20v2"/><path d="M11 20H9"/></svg></div>
+                                <div class="policy-content">
+                                    <h4>Sistem Tanam Paksa (Cultuurstelsel)</h4>
+                                    <p>Sistem yang mewajibkan petani menanam tanaman ekspor (kopi, tebu, nila) di 1/5 lahan mereka untuk diserahkan kepada pemerintah.</p>
+                                </div>
+                            </div>
+                            <div class="policy-item">
+                                <div class="policy-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+                                <div class="policy-content">
+                                    <h4>Monopoli Perdagangan</h4>
+                                    <p>Menerapkan monopoli ketat terhadap hasil bumi dan perdagangan untuk memaksimalkan keuntungan bagi Belanda.</p>
+                                </div>
+                            </div>
+                            <div class="policy-item">
+                                <div class="policy-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6Z"/><path d="M22 6 12 13 2 6"/><path d="M22 18 12 11 2 18"/></svg></div>
+                                <div class="policy-content">
+                                    <h4>Pembangunan Infrastruktur</h4>
+                                    <p>Membangun jalan, jembatan, dan fasilitas pengolahan untuk mendukung sistem tanam paksa dan transportasi hasil bumi.</p>
+                                </div>
+                            </div>
+                            <div class="policy-item">
+                                <div class="policy-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+                                <div class="policy-content">
+                                    <h4>Sistem Kerja Paksa</h4>
+                                    <p>Menerapkan sistem kerja paksa (rodi) untuk pembangunan infrastruktur dan pengolahan hasil pertanian.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="governor-image scroll-animate">
+                    <img src="Image/Johannes_van_den_Bosch.jpeg"
+                         alt="Portrait of Johannes van den Bosch, Dutch colonial administrator who implemented the Cultivation System"
+                         class="portrait"
+                         loading="eager"
+                         decoding="async"
+                         fetchpriority="high">
+                    <div class="image-overlay">
+                        <div class="overlay-text">Johannes van den Bosch</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ TIMELINE SECTION ═══ -->
+    <section id="timeline" class="timeline-section">
+        <div class="container">
+            <div class="section-header scroll-animate">
+                <h2 class="section-title text-reveal">Timeline Sejarah</h2>
+                <div class="section-subtitle">Kronologi Peristiwa Penting</div>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item" data-year="1811">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-image">
+                            <img data-src="Image/penyeranganinggris.jpg"
+                                 alt="British forces landing in Java during the Anglo-Dutch Java War of 1811"
+                                 loading="lazy" decoding="async">
+                        </div>
+                        <h3>Inggris Merebut Jawa</h3>
+                        <p>Pasukan Inggris di bawah Lord Minto berhasil merebut Jawa dari tangan Belanda. Raffles diangkat sebagai Letnan Gubernur.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-year="1812">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-image">
+                            <img data-src="Image/kegagalan-sistem-sewa-tanah-di-tanah-jawa.jpeg"
+                                 alt="Illustration of the Land Rent system implementation in Java under Raffles administration"
+                                 loading="lazy" decoding="async">
+                        </div>
+                        <h3>Penerapan Sistem Land Rent</h3>
+                        <p>Raffles memperkenalkan sistem sewa tanah yang menggantikan sistem penyerahan wajib, memberikan kebebasan lebih kepada petani.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-year="1814">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-image">
+                            <img data-src="Image/3806407107.jpg"
+                                 alt="Historical illustration of the discovery and excavation of Borobudur temple under Raffles supervision"
+                                 loading="lazy" decoding="async">
+                        </div>
+                        <h3>Penemuan Borobudur</h3>
+                        <p>Raffles memimpin ekspedisi yang menemukan dan membersihkan Candi Borobudur, menyelamatkan warisan budaya Indonesia yang berharga.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-year="1816">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-image">
+                            <img data-src="Image/download.jpeg"
+                                 alt="Historical depiction of the handover of Java from British to Dutch administration in 1816"
+                                 loading="lazy" decoding="async">
+                        </div>
+                        <h3>Jawa Dikembalikan ke Belanda</h3>
+                        <p>Berdasarkan Konvensi London, Jawa dikembalikan kepada Belanda. Raffles meninggalkan Jawa dan kemudian mendirikan Singapura.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-year="1830">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-image">
+                            <img data-src="Image/download (2).jpeg"
+                                 alt="Portrait or illustration of Van den Bosch appointment as Governor General of Dutch East Indies"
+                                 loading="lazy" decoding="async">
+                        </div>
+                        <h3>Van den Bosch Menjadi Gubernur Jenderal</h3>
+                        <p>Johannes van den Bosch diangkat sebagai Gubernur Jenderal dengan misi memulihkan kondisi ekonomi Hindia Belanda.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-year="1830">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-image">
+                            <img data-src="Image/download (1).jpeg"
+                                 alt="Historical illustration showing the implementation of the Cultivation System (Cultuurstelsel) in Java"
+                                 loading="lazy" decoding="async">
+                        </div>
+                        <h3>Penerapan Sistem Tanam Paksa</h3>
+                        <p>Van den Bosch memperkenalkan Cultuurstelsel atau sistem tanam paksa yang mewajibkan petani menanam tanaman ekspor.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ IMPACT SECTION ═══ -->
+    <section id="impact" class="comparison-section">
+        <div class="container">
+            <div class="section-header scroll-animate">
+                <h2 class="section-title text-reveal">Dampak Jangka Panjang</h2>
+                <div class="section-subtitle">Warisan Kepemimpinan Kedua Gubernur Jenderal</div>
+            </div>
+
+            <div class="impact-summary scroll-animate">
+                <div class="impact-grid">
+                    <div class="impact-item">
+                        <h4>Warisan Thomas Stamford Raffles</h4>
+                        <p>Kebijakan liberal Raffles membuka jalan bagi modernisasi dan penelitian ilmiah di Indonesia. Penemuan dan pelestarian Candi Borobudur menjadi tonggak penting dalam penyelamatan warisan budaya Indonesia. Sistem Land Rent yang diperkenalkannya menjadi inspirasi bagi reformasi agraria di masa depan.</p>
+
+                        <h5>Kontribusi Ilmiah dan Budaya:</h5>
+                        <ul>
+                            <li>Penulisan "History of Java" yang menjadi referensi penting sejarah Indonesia</li>
+                            <li>Penelitian flora dan fauna yang menghasilkan katalog keanekaragaman hayati Jawa</li>
+                            <li>Dokumentasi budaya dan tradisi masyarakat Jawa</li>
+                            <li>Pembentukan fondasi untuk studi arkeologi di Indonesia</li>
+                        </ul>
+
+                        <h5>Dampak Sosial:</h5>
+                        <ul>
+                            <li>Penghapusan perbudakan yang menjadi precedent untuk reformasi sosial</li>
+                            <li>Sistem peradilan yang lebih adil dan transparan</li>
+                            <li>Pengakuan terhadap hak-hak dasar masyarakat pribumi</li>
+                            <li>Pembukaan akses pendidikan untuk kalangan yang lebih luas</li>
+                        </ul>
+                    </div>
+
+                    <div class="impact-item">
+                        <h4>Warisan Johannes van den Bosch</h4>
+                        <p>Meskipun kontroversial, sistem tanam paksa Van den Bosch berhasil memulihkan ekonomi Belanda dan membangun infrastruktur di Indonesia. Namun, sistem ini juga menimbulkan penderitaan besar bagi rakyat Indonesia dan menjadi salah satu periode terkelam dalam sejarah kolonialisme.</p>
+
+                        <h5>Dampak Ekonomi:</h5>
+                        <ul>
+                            <li>Transformasi Indonesia menjadi penghasil komoditas ekspor utama dunia</li>
+                            <li>Pembangunan infrastruktur jalan, jembatan, dan pelabuhan</li>
+                            <li>Pengembangan sistem irigasi untuk pertanian</li>
+                            <li>Pemulihan keuangan Belanda dari krisis ekonomi</li>
+                        </ul>
+
+                        <h5>Konsekuensi Sosial:</h5>
+                        <ul>
+                            <li>Kemiskinan dan kelaparan massal di kalangan petani</li>
+                            <li>Hilangnya kedaulatan pangan akibat fokus pada tanaman ekspor</li>
+                            <li>Sistem kerja paksa yang merusak struktur sosial tradisional</li>
+                            <li>Munculnya kesadaran nasional sebagai reaksi terhadap penindasan</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="long-term-analysis scroll-animate">
+                    <h3>Analisis Perbandingan Dampak</h3>
+                    <div class="analysis-grid stagger-children">
+                        <div class="analysis-item">
+                            <h4>Pendekatan Humanis vs Eksploitatif</h4>
+                            <p>Raffles menerapkan pendekatan yang lebih humanis dengan menghapus perbudakan dan memberikan kebebasan ekonomi kepada petani. Sebaliknya, Van den Bosch menerapkan sistem eksploitatif yang mengutamakan keuntungan ekonomi di atas kesejahteraan rakyat. Perbedaan filosofi ini mencerminkan dua paradigma kolonialisme yang berbeda.</p>
+                        </div>
+
+                        <div class="analysis-item">
+                            <h4>Warisan Budaya dan Ilmu Pengetahuan</h4>
+                            <p>Era Raffles meninggalkan warisan yang kaya dalam bidang ilmu pengetahuan, arkeologi, dan dokumentasi budaya. Penelitian-penelitiannya menjadi fondasi bagi studi Indonesia modern. Sementara era Van den Bosch lebih fokus pada aspek ekonomi dan kurang memberikan kontribusi dalam bidang ilmu pengetahuan dan budaya.</p>
+                        </div>
+
+                        <div class="analysis-item">
+                            <h4>Pembentukan Identitas Nasional</h4>
+                            <p>Paradoksnya, sistem tanam paksa Van den Bosch yang menindas justru mempercepat pembentukan kesadaran nasional Indonesia. Penderitaan bersama di bawah sistem ini menyatukan berbagai kelompok masyarakat dan menjadi katalis bagi gerakan kemerdekaan. Sebaliknya, kebijakan liberal Raffles, meskipun lebih manusiawi, tidak menghasilkan dampak serupa dalam pembentukan identitas nasional.</p>
+                        </div>
+
+                        <div class="analysis-item">
+                            <h4>Pengaruh terhadap Sistem Politik Modern</h4>
+                            <p>Reformasi administratif Raffles menjadi cikal bakal sistem pemerintahan modern di Indonesia, termasuk konsep desentralisasi dan otonomi daerah. Sistem birokrasi yang diperkenalkannya mempengaruhi struktur pemerintahan Indonesia hingga saat ini. Sementara sistem sentralistik Van den Bosch memberikan pelajaran tentang bahaya otoritarianisme dan pentingnya checks and balances dalam pemerintahan.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contemporary-relevance scroll-animate">
+                    <h3>Relevansi dengan Indonesia Modern</h3>
+                    <p>Kedua periode kepemimpinan ini memberikan pelajaran berharga bagi Indonesia modern. Pendekatan Raffles yang menghargai keberagaman budaya dan mendorong penelitian ilmiah sejalan dengan semangat Bhinneka Tunggal Ika dan komitmen Indonesia terhadap pengembangan ilmu pengetahuan. Sementara itu, pengalaman pahit sistem tanam paksa mengingatkan pentingnya menjaga kedaulatan ekonomi dan tidak mengulangi pola eksploitasi terhadap rakyat.</p>
+
+                    <p>Warisan infrastruktur dari era Van den Bosch, meskipun dibangun dengan penderitaan rakyat, menjadi fondasi bagi pembangunan Indonesia modern. Hal ini mengajarkan bahwa pembangunan infrastruktur harus dilakukan dengan memperhatikan kesejahteraan rakyat dan tidak boleh mengorbankan hak asasi manusia.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ FOOTER ═══ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Sejarah Kolonial Indonesia</h3>
+                    <p>Website edukatif tentang masa kepemimpinan Gubernur Jenderal Raffles dan Van den Bosch dalam sejarah Indonesia.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Sumber Referensi</h4>
+                    <ul>
+                        <li>Ricklefs, M.C. — Sejarah Indonesia Modern</li>
+                        <li>Raffles, T.S. — The History of Java</li>
+                        <li>Fasseur, C. — The Politics of Colonial Exploitation</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Website Sejarah Indonesia. Dibuat untuk tujuan edukatif.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ═══ BACK TO TOP ═══ -->
+    <button class="back-to-top" aria-label="Kembali ke atas">
+        <span class="arrow-up">↑</span>
+    </button>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

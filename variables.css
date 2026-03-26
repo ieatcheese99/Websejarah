@@ -1,0 +1,278 @@
+/* ═══════════════════════════════════════════════════
+   DESIGN SYSTEM - WebSejarah
+   Global CSS Variables, Reset & Base Styles
+   ═══════════════════════════════════════════════════ */
+
+/* Google Fonts Import */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=MedievalSharp&display=swap');
+
+/* ─── CSS Custom Properties ─── */
+:root {
+  /* === Color Palette - Historical/Antique Theme === */
+  --color-gold: #D4A574;
+  --color-gold-light: #E8C9A0;
+  --color-gold-bright: #F0D48A;
+  --color-gold-dark: #B8864E;
+  --color-brown-dark: #2C1810;
+  --color-brown: #4A2C1A;
+  --color-brown-medium: #6B3E26;
+  --color-brown-light: #8B6040;
+  --color-parchment: #F5E6D0;
+  --color-parchment-light: #FAF3E8;
+  --color-parchment-dark: #E8D4B8;
+  --color-maroon: #8B1A1A;
+  --color-maroon-light: #A52A2A;
+  --color-maroon-dark: #6B0F0F;
+  --color-green-dark: #1A3C34;
+  --color-green: #2D5C4F;
+  --color-green-light: #3D7A6A;
+
+  /* Neutral colors */
+  --color-black: #0D0A08;
+  --color-white: #FFFDF8;
+  --color-gray-100: #F7F3EE;
+  --color-gray-200: #E8E0D6;
+  --color-gray-300: #D4C9BA;
+  --color-gray-400: #A89A8A;
+  --color-gray-500: #7A6E60;
+  --color-gray-600: #5C5048;
+  --color-gray-700: #3E3430;
+  --color-gray-800: #2A201A;
+  --color-gray-900: #1A1210;
+
+  /* Gradients */
+  --gradient-gold: linear-gradient(135deg, #D4A574, #F0D48A, #D4A574);
+  --gradient-dark: linear-gradient(135deg, #2C1810, #1A3C34);
+  --gradient-maroon: linear-gradient(135deg, #8B1A1A, #6B0F0F);
+  --gradient-parchment: linear-gradient(135deg, #F5E6D0, #FAF3E8);
+  --gradient-hero: radial-gradient(ellipse at center, #2C1810 0%, #0D0A08 70%);
+  --gradient-gold-maroon: linear-gradient(90deg, #D4A574, #8B1A1A);
+
+  /* === Typography === */
+  --font-heading: 'Cinzel', serif;
+  --font-body: 'Lora', serif;
+  --font-accent: 'MedievalSharp', cursive;
+
+  /* Font Sizes - Fluid */
+  --fs-hero: clamp(2.5rem, 5vw + 1rem, 5rem);
+  --fs-hero-sub: clamp(1.2rem, 2vw + 0.5rem, 2rem);
+  --fs-h1: clamp(2rem, 4vw, 3.5rem);
+  --fs-h2: clamp(1.8rem, 3vw, 3rem);
+  --fs-h3: clamp(1.3rem, 2vw, 1.8rem);
+  --fs-h4: clamp(1.1rem, 1.5vw, 1.4rem);
+  --fs-body: clamp(0.95rem, 1vw + 0.2rem, 1.1rem);
+  --fs-small: clamp(0.8rem, 0.9vw, 0.95rem);
+  --fs-tiny: 0.75rem;
+
+  /* Font Weights */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-extrabold: 800;
+
+  /* Line Heights */
+  --lh-tight: 1.2;
+  --lh-normal: 1.6;
+  --lh-relaxed: 1.8;
+
+  /* === Spacing System (8px base grid) === */
+  --space-1: 0.25rem;  /* 4px */
+  --space-2: 0.5rem;   /* 8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-5: 1.5rem;   /* 24px */
+  --space-6: 2rem;     /* 32px */
+  --space-7: 2.5rem;   /* 40px */
+  --space-8: 3rem;     /* 48px */
+  --space-9: 4rem;     /* 64px */
+  --space-10: 5rem;    /* 80px */
+  --space-11: 6rem;    /* 96px */
+  --space-12: 8rem;    /* 128px */
+
+  /* === Shadow Presets === */
+  --shadow-soft: 0 2px 15px rgba(44, 24, 16, 0.08);
+  --shadow-medium: 0 8px 30px rgba(44, 24, 16, 0.12);
+  --shadow-hard: 0 15px 50px rgba(44, 24, 16, 0.2);
+  --shadow-glow-gold: 0 0 20px rgba(212, 165, 116, 0.3);
+  --shadow-glow-maroon: 0 0 20px rgba(139, 26, 26, 0.3);
+  --shadow-card: 0 10px 40px rgba(44, 24, 16, 0.1);
+  --shadow-card-hover: 0 20px 60px rgba(44, 24, 16, 0.18);
+  --shadow-inset: inset 0 2px 10px rgba(44, 24, 16, 0.1);
+  --shadow-3d-text:
+    1px 1px 0 #B8860B,
+    2px 2px 0 #996515,
+    3px 3px 0 #7A4E0E,
+    4px 4px 10px rgba(0,0,0,0.5);
+
+  /* === Border Radius === */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 20px;
+  --radius-2xl: 30px;
+  --radius-full: 50%;
+  --radius-pill: 9999px;
+
+  /* === Z-Index Layers === */
+  --z-background: -1;
+  --z-content: 1;
+  --z-card: 10;
+  --z-sticky: 100;
+  --z-overlay: 500;
+  --z-modal: 1000;
+  --z-cursor: 9999;
+  --z-preloader: 10000;
+
+  /* === Animation Timing & Easing === */
+  --ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --ease-snap: cubic-bezier(0.55, 0.085, 0.68, 0.53);
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+
+  --duration-fast: 0.2s;
+  --duration-normal: 0.4s;
+  --duration-slow: 0.6s;
+  --duration-slower: 0.8s;
+  --duration-slowest: 1.2s;
+
+  /* === Container === */
+  --container-max: 1200px;
+  --container-padding: 20px;
+}
+
+/* ═══════════════════════════════════════════════════
+   CSS RESET & NORMALIZE
+   ═══════════════════════════════════════════════════ */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-normal);
+  color: var(--color-brown-dark);
+  background-color: var(--color-parchment);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Hide default cursor globally (custom cursor replaces it) */
+@media (hover: hover) and (pointer: fine) {
+  * {
+    cursor: none !important;
+  }
+}
+
+/* ─── Selection Styling ─── */
+::selection {
+  background: var(--color-gold);
+  color: var(--color-brown-dark);
+}
+
+::-moz-selection {
+  background: var(--color-gold);
+  color: var(--color-brown-dark);
+}
+
+/* ─── Custom Scrollbar ─── */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--color-gold), var(--color-brown-medium));
+  border-radius: var(--radius-pill);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--color-gold-bright), var(--color-gold-dark));
+  background-clip: padding-box;
+}
+
+/* Firefox Scrollbar */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-gold) transparent;
+}
+
+/* ─── Base Elements ─── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+  color: var(--color-brown-dark);
+}
+
+p {
+  line-height: var(--lh-relaxed);
+  color: var(--color-gray-600);
+}
+
+a {
+  color: var(--color-gold-dark);
+  text-decoration: none;
+  transition: color var(--duration-fast) ease;
+}
+
+a:hover {
+  color: var(--color-maroon);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  -webkit-user-drag: none;
+  user-drag: none;
+  transition: all var(--duration-normal) var(--ease-smooth);
+}
+
+ul, ol {
+  list-style: none;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  outline: none;
+}
+
+/* ─── Container ─── */
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--container-padding);
+}
+
+/* ─── Utility: Reduced Motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
